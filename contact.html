@@ -8,53 +8,20 @@
     <link rel="icon" type="image/png" sizes="192x192" href="images/logo2.png">
     <link rel="apple-touch-icon" href="images/logo2.png">
     <link rel="stylesheet" href="styles.css">
-    <style>
-        .founder-card {
-            display: flex;
-            align-items: center;
-            gap: 1.25rem;
-        }
-
-        .avatar-placeholder {
-            width: 84px;
-            height: 84px;
-            border-radius: 50%;
-            border: 2px dashed var(--border);
-            background: rgba(255, 255, 255, 0.03);
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            color: var(--muted);
-            font-size: 0.78rem;
-            text-align: center;
-            flex-shrink: 0;
-            user-select: none;
-        }
-
-        .founder-info p {
-            margin-top: 0.25rem;
-        }
-
-        .founder-phone {
-            display: inline-block;
-            margin-top: 0.45rem;
-            color: var(--text);
-            font-weight: 500;
-            font-size: 0.94rem;
-        }
-    </style>
 </head>
 <body>
     <header>
-        <a href="index.html" class="logo-link" aria-label="NeCon Systems">
-            <img src="images/logo1.png" alt="Logo NeCon Systems">
-        </a>
-        <nav>
-            <a href="index.html">Acasă</a>
-            <a href="servicii.html">Servicii</a>
-            <a href="galerie.html">Galerie</a>
-            <a href="contact.html" class="active">Contact</a>
-        </nav>
+        <div class="header-inner">
+            <a href="index.html" class="logo-link" aria-label="NeCon Systems">
+                <img src="images/logo1.png" alt="Logo NeCon Systems">
+            </a>
+            <nav>
+                <a href="index.html">Acasă</a>
+                <a href="servicii.html">Servicii</a>
+                <a href="galerie.html">Galerie</a>
+                <a href="contact.html" class="active">Contact</a>
+            </nav>
+        </div>
     </header>
 
     <main class="container">
@@ -110,6 +77,7 @@
     <footer>
         <p><strong>S.C. NeCon S.R.L.</strong> — Brăila, România • Garanție 10 ani • Suport 24/7</p>
     </footer>
-<script src="theme.js"></script>
+
+    <script src="theme.js"></script>
 </body>
 </html>
