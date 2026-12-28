@@ -8,6 +8,71 @@
     <link rel="icon" type="image/png" sizes="192x192" href="images/logo2.png">
     <link rel="apple-touch-icon" href="images/logo2.png">
     <link rel="stylesheet" href="styles.css">
+    <style>
+        .gallery-tile {
+            padding: 0;
+            cursor: zoom-in;
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            overflow: hidden;
+            background: var(--card);
+            transition: transform 0.18s ease, border-color 0.18s ease;
+        }
+
+        .gallery-tile:hover {
+            transform: translateY(-2px);
+            border-color: var(--accent);
+        }
+
+        .gallery-tile img {
+            width: 100%;
+            height: 220px;
+            object-fit: cover;
+            display: block;
+        }
+
+        .lightbox {
+            position: fixed;
+            inset: 0;
+            z-index: 2000;
+            display: none;
+            align-items: center;
+            justify-content: center;
+            padding: 1.5rem;
+            background: rgba(4, 8, 16, 0.88);
+            backdrop-filter: blur(6px);
+        }
+
+        .lightbox.is-open {
+            display: flex;
+        }
+
+        .lightbox img {
+            max-width: 94vw;
+            max-height: 88vh;
+            width: auto;
+            height: auto;
+            border-radius: 12px;
+            border: 1px solid var(--border);
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.55);
+            cursor: zoom-out;
+        }
+
+        .lightbox-close {
+            position: fixed;
+            top: 18px;
+            right: 22px;
+            width: 42px;
+            height: 42px;
+            border-radius: 999px;
+            border: 1px solid var(--border);
+            background: var(--surface);
+            color: var(--text);
+            font-size: 1.5rem;
+            line-height: 1;
+            cursor: pointer;
+        }
+    </style>
 </head>
 <body>
     <header>
@@ -31,60 +96,55 @@
             <p>Ilustrații și cadre reprezentative pentru ecosistemul SaaS, telematică și managementul flotelor.</p>
         </div>
 
-        <section class="grid">
-            <article class="card">
-                <div class="card-img"><img src="images/galerie1.jpeg" alt="Ilustrație 01 — Telemetrie &amp; Rutare"></div>
-                <div class="card-body">
-                    <h3>Ilustrație 01 — Telemetrie &amp; Rutare</h3>
-                    <p>Monitorizare GPS, coridoare de transport și noduri logistice.</p>
-                </div>
-            </article>
-
-            <article class="card">
-                <div class="card-img"><img src="images/galerie2.jpeg" alt="Ilustrație 02 — Centru de Comandă"></div>
-                <div class="card-body">
-                    <h3>Ilustrație 02 — Centru de Comandă</h3>
-                    <p>Dispecerat digital, KPI-uri de flotă și analiză în timp real.</p>
-                </div>
-            </article>
-
-            <article class="card">
-                <div class="card-img"><img src="images/galerie3.jpeg" alt="Ilustrație 03 — Diagnoză &amp; Mentenanță"></div>
-                <div class="card-body">
-                    <h3>Ilustrație 03 — Diagnoză &amp; Mentenanță</h3>
-                    <p>Inspecție tehnică, estimare uzură și prevenție opriri.</p>
-                </div>
-            </article>
-
-            <article class="card">
-                <div class="card-img"><img src="images/galerie4.jpeg" alt="Ilustrație 04 — Flote Urbane &amp; Ridesharing"></div>
-                <div class="card-body">
-                    <h3>Ilustrație 04 — Flote Urbane &amp; Ridesharing</h3>
-                    <p>Control curse, consum, viteză și rapoarte per vehicul.</p>
-                </div>
-            </article>
-
-            <article class="card">
-                <div class="card-img"><img src="images/galerie5.jpeg" alt="Ilustrație 05 — Siguranță Rutieră AI"></div>
-                <div class="card-body">
-                    <h3>Ilustrație 05 — Siguranță Rutieră AI</h3>
-                    <p>Analiză comportament la volan, scoruri de risc și alerte în cabină.</p>
-                </div>
-            </article>
-
-            <article class="card">
-                <div class="card-img"><img src="images/galerie6.jpeg" alt="Ilustrație 06 — Aplicație Mobilă &amp; Flote"></div>
-                <div class="card-body">
-                    <h3>Ilustrație 06 — Aplicație Mobilă &amp; Flote</h3>
-                    <p>Acces unitar pentru ridesharing și transport persoane, cu trasee și status live.</p>
-                </div>
-            </article>
+        <section class="grid" id="gallery-grid">
+            <div class="gallery-tile"><img src="images/galerie1.jpeg" alt="Galerie 1"></div>
+            <div class="gallery-tile"><img src="images/galerie2.jpeg" alt="Galerie 2"></div>
+            <div class="gallery-tile"><img src="images/galerie3.jpeg" alt="Galerie 3"></div>
+            <div class="gallery-tile"><img src="images/galerie4.jpeg" alt="Galerie 4"></div>
+            <div class="gallery-tile"><img src="images/galerie5.jpeg" alt="Galerie 5"></div>
+            <div class="gallery-tile"><img src="images/galerie6.jpeg" alt="Galerie 6"></div>
         </section>
     </main>
+
+    <div class="lightbox" id="lightbox" aria-hidden="true">
+        <button type="button" class="lightbox-close" id="lightbox-close" aria-label="Închide imaginea">&times;</button>
+        <img id="lightbox-img" src="" alt="">
+    </div>
 
     <footer>
         <p><strong>S.C. NeCon S.R.L.</strong> — Brăila, România • Garanție 10 ani • Suport 24/7</p>
     </footer>
+
+    <script>
+    (() => {
+        const lightbox = document.getElementById("lightbox");
+        const lightboxImg = document.getElementById("lightbox-img");
+        const closeBtn = document.getElementById("lightbox-close");
+
+        document.querySelectorAll(".gallery-tile img").forEach((img) => {
+            img.addEventListener("click", () => {
+                lightboxImg.src = img.src;
+                lightboxImg.alt = img.alt;
+                lightbox.classList.add("is-open");
+                lightbox.setAttribute("aria-hidden", "false");
+            });
+        });
+
+        function closeLightbox() {
+            lightbox.classList.remove("is-open");
+            lightbox.setAttribute("aria-hidden", "true");
+            lightboxImg.src = "";
+        }
+
+        closeBtn.addEventListener("click", closeLightbox);
+        lightbox.addEventListener("click", (e) => {
+            if (e.target === lightbox || e.target === lightboxImg) closeLightbox();
+        });
+        document.addEventListener("keydown", (e) => {
+            if (e.key === "Escape" && lightbox.classList.contains("is-open")) closeLightbox();
+        });
+    })();
+    </script>
 
     <script src="theme.js"></script>
 </body>
