@@ -4,44 +4,69 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>NeCon Systems — S.C. NeCon S.R.L.</title>
-    <link rel="stylesheet" href="styles.css">
     <link rel="icon" type="image/png" sizes="32x32" href="images/logo2.png">
-<link rel="icon" type="image/png" sizes="192x192" href="images/logo2.png">
-<link rel="apple-touch-icon" href="images/logo2.png">
+    <link rel="icon" type="image/png" sizes="192x192" href="images/logo2.png">
+    <link rel="apple-touch-icon" href="images/logo2.png">
+    <link rel="stylesheet" href="style.css">
 </head>
 <body>
     <header>
-        <a href="index.html" class="logo-link" aria-label="NeCon Systems">
-            <img src="images/logo1.png" alt="Logo NeCon Systems">
-        </a>
-        <nav>
-            <a href="index.html" class="active">Acasă</a>
-            <a href="servicii.html">Servicii</a>
-            <a href="galerie.html">Galerie</a>
-            <a href="contact.html">Contact</a>
-        </nav>
+        <div class="header-inner">
+            <a href="index.html" class="logo-link" aria-label="NeCon Systems">
+                <img src="images/logo1.png" alt="Logo NeCon Systems">
+            </a>
+            <nav>
+                <a href="index.html" class="active">Acasă</a>
+                <a href="servicii.html">Servicii</a>
+                <a href="galerie.html">Galerie</a>
+                <a href="contact.html">Contact</a>
+            </nav>
+        </div>
     </header>
 
     <main class="container">
+        <!-- HERO -->
         <section class="hero">
-            <div class="hero-media">
-                <img src="images/banner1.jpeg" alt="Banner NeCon Systems">
-                <div class="hero-overlay"></div>
+            <div class="hero-banner">
+                <img src="images/banner1.jpeg" alt="NeCon Systems — Ecosistem digital pentru transporturi inteligente">
             </div>
-            <div class="hero-content">
-                <span class="badge">S.C. NeCon S.R.L. • Brăila</span>
-                <h1>Ecosistem SaaS all-in-one pentru transport și logistică</h1>
+            <div class="hero-bar">
                 <p>
-                    NeCon Systems integrează flota, resursele umane, documentele, expeditorii și clienții finali
-                    într-o platformă modulară în timp real, cu garanție de 10 ani și suport tehnic uman 24/7.
+                    <strong>S.C. NeCon S.R.L. (Brăila)</strong> — platformă SaaS modulară cu garanție de 10 ani și suport tehnic uman 24/7, dedicată transportului de mărfuri și flotelor de ridesharing.
                 </p>
                 <div class="hero-actions">
                     <a href="servicii.html" class="btn">Vezi serviciile</a>
-                    <a href="contact.html" class="btn btn-outline">Contact și fondatori</a>
+                    <a href="contact.html" class="btn btn-outline">Contact</a>
                 </div>
             </div>
         </section>
 
+        <!-- SECȚIUNE NOUĂ: FLOTE RIDESHARING UBER / BOLT -->
+        <section class="panel highlight-box" style="border-left: 4px solid #1d7afc; background: linear-gradient(135deg, #0d1628 0%, #111d34 100%);">
+            <div style="display: flex; align-items: center; gap: 10px; margin-bottom: 0.8rem;">
+                <span class="badge" style="background: rgba(29, 122, 252, 0.2); color: #7ab5ff;">MODUL SPECIAL</span>
+                <h2 style="margin-bottom: 0;">Soluții dedicate pentru flote Uber &amp; Bolt</h2>
+            </div>
+            <p>
+                NeCon Systems pune la dispoziția administratorilor de flote de transport alternativ (Uber, Bolt) un sistem centralizat de control complet:
+            </p>
+            <ul style="margin-top: 0.75rem; display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 0.8rem; list-style-type: none; padding-left: 0;">
+                <li style="background: rgba(255,255,255,0.03); padding: 0.75rem; border-radius: 6px; border: 1px solid rgba(255,255,255,0.05);">
+                    📍 <strong>Urmărire GPS în timp real:</strong> Știi exact unde se află fiecare mașină și fiecare șofer pe traseu.
+                </li>
+                <li style="background: rgba(255,255,255,0.03); padding: 0.75rem; border-radius: 6px; border: 1px solid rgba(255,255,255,0.05);">
+                    🚗 <strong>Monitorizare curse active:</strong> Informații clare despre cursele preluate, timpii de așteptare și disponibilitate.
+                </li>
+                <li style="background: rgba(255,255,255,0.03); padding: 0.75rem; border-radius: 6px; border: 1px solid rgba(255,255,255,0.05);">
+                    ⛽ <strong>Combustibil &amp; Consum:</strong> Monitorizare consum pe schimb, kilometri parcurși în cursă vs. deplasare în gol.
+                </li>
+                <li style="background: rgba(255,255,255,0.03); padding: 0.75rem; border-radius: 6px; border: 1px solid rgba(255,255,255,0.05);">
+                    ⚡ <strong>Viteză &amp; Comportament:</strong> Alerte instantanee pentru depășiri de viteză, frânări bruște și conduită preventivă.
+                </li>
+            </ul>
+        </section>
+
+        <!-- DESPRE -->
         <section class="panel">
             <h2>Despre S.C. NeCon S.R.L.</h2>
             <p>
