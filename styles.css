@@ -268,4 +268,162 @@ nav a.active {
 }
 
 .card-body ul {
-    padding-left:
+    padding-left: 1.1rem;
+    margin-top: 0.5rem;
+}
+
+/* PANELS */
+.panel {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 1.75rem 2rem;
+    margin-bottom: 1.5rem;
+}
+
+.panel h2 {
+    font-size: 1.35rem;
+    margin-bottom: 0.75rem;
+}
+
+.panel p {
+    color: var(--muted);
+}
+
+.panel p + p {
+    margin-top: 0.75rem;
+}
+
+.panel ul {
+    padding-left: 1.2rem;
+    margin-top: 0.5rem;
+}
+
+.panel li {
+    color: var(--muted);
+    margin-bottom: 0.4rem;
+}
+
+.panel strong {
+    color: var(--text);
+}
+
+/* MODUL SPECIAL (3x3 pe desktop) */
+.uber-panel {
+    border-left: 4px solid var(--accent);
+    background: linear-gradient(135deg, #0d1628 0%, #111d34 100%);
+}
+
+.uber-header {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    flex-wrap: wrap;
+    margin-bottom: 0.9rem;
+}
+
+.uber-header .badge {
+    margin-bottom: 0;
+    background: rgba(29, 122, 252, 0.2);
+    color: #7ab5ff;
+}
+
+.uber-header h2 {
+    margin-bottom: 0;
+}
+
+.uber-grid {
+    margin-top: 1rem;
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 0.9rem;
+    list-style: none;
+    padding-left: 0;
+}
+
+.uber-grid li {
+    background: rgba(255, 255, 255, 0.03);
+    padding: 0.9rem 1rem;
+    border-radius: 8px;
+    border: 1px solid rgba(255, 255, 255, 0.06);
+    margin-bottom: 0;
+}
+
+/* FOUNDERS (CONTACT PAGE) */
+.founder-card {
+    display: flex;
+    align-items: center;
+    gap: 1.25rem;
+}
+
+.avatar-placeholder {
+    width: 84px;
+    height: 84px;
+    border-radius: 50%;
+    border: 2px dashed var(--border);
+    background: rgba(255, 255, 255, 0.03);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: var(--muted);
+    font-size: 0.78rem;
+    text-align: center;
+    flex-shrink: 0;
+    user-select: none;
+}
+
+.founder-info p {
+    margin-top: 0.25rem;
+}
+
+.founder-phone {
+    display: inline-block;
+    margin-top: 0.45rem;
+    color: var(--text);
+    font-weight: 500;
+    font-size: 0.94rem;
+}
+
+/* FOOTER */
+footer {
+    border-top: 1px solid var(--border);
+    background: var(--surface);
+    text-align: center;
+    padding: 1.6rem 1.25rem;
+    color: var(--muted);
+    font-size: 0.88rem;
+}
+
+footer strong {
+    color: var(--text);
+}
+
+/* RESPONSIVE */
+@media (max-width: 900px) {
+    .uber-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+@media (max-width: 720px) {
+    header,
+    .header-inner {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+
+    .logo-link img {
+        height: 30px;
+        max-width: 165px;
+    }
+
+    .hero-content h1 {
+        font-size: 1.6rem;
+    }
+}
+
+@media (max-width: 600px) {
+    .uber-grid {
+        grid-template-columns: 1fr;
+    }
+}
