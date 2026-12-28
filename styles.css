@@ -113,6 +113,60 @@ nav a.active {
     color: #ffffff;
 }
 
+/* WIDGET-URI HEADER (Stânga: Ceas RO, Dreapta: Curs USD/EUR) */
+.header-widget {
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%);
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    background: rgba(13, 22, 40, 0.72);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 6px 12px;
+    white-space: nowrap;
+}
+
+.header-widget-left {
+    left: 20px;
+}
+
+.header-widget-right {
+    right: 20px;
+}
+
+.hw-group {
+    display: flex;
+    flex-direction: column;
+    line-height: 1.15;
+}
+
+.hw-label {
+    font-size: 0.65rem;
+    font-weight: 600;
+    letter-spacing: 0.6px;
+    color: var(--muted);
+    text-transform: uppercase;
+}
+
+.hw-value {
+    font-size: 0.9rem;
+    font-weight: 700;
+    color: var(--text);
+    font-variant-numeric: tabular-nums;
+}
+
+.hw-accent {
+    color: #5ca2ff;
+}
+
+.hw-divider {
+    width: 1px;
+    height: 24px;
+    background: var(--border);
+}
+
 /* LAYOUT */
 .container {
     max-width: 1140px;
@@ -465,6 +519,12 @@ footer strong {
 }
 
 /* RESPONSIVE */
+@media (max-width: 1580px) {
+    .header-widget {
+        display: none;
+    }
+}
+
 @media (max-width: 900px) {
     .uber-grid {
         grid-template-columns: repeat(2, 1fr);
