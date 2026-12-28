@@ -4,10 +4,45 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Contact — NeCon Systems</title>
-    <link rel="stylesheet" href="styles.css">
     <link rel="icon" type="image/png" sizes="32x32" href="images/logo2.png">
-<link rel="icon" type="image/png" sizes="192x192" href="images/logo2.png">
-<link rel="apple-touch-icon" href="images/logo2.png">
+    <link rel="icon" type="image/png" sizes="192x192" href="images/logo2.png">
+    <link rel="apple-touch-icon" href="images/logo2.png">
+    <link rel="stylesheet" href="style.css">
+    <style>
+        .founder-card {
+            display: flex;
+            align-items: center;
+            gap: 1.25rem;
+        }
+
+        .avatar-placeholder {
+            width: 84px;
+            height: 84px;
+            border-radius: 50%;
+            border: 2px dashed var(--border);
+            background: rgba(255, 255, 255, 0.03);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--muted);
+            font-size: 0.78rem;
+            text-align: center;
+            flex-shrink: 0;
+            user-select: none;
+        }
+
+        .founder-info p {
+            margin-top: 0.25rem;
+        }
+
+        .founder-phone {
+            display: inline-block;
+            margin-top: 0.45rem;
+            color: var(--text);
+            font-weight: 500;
+            font-size: 0.94rem;
+        }
+    </style>
 </head>
 <body>
     <header>
@@ -26,20 +61,33 @@
         <div class="section-header">
             <span class="badge">S.C. NeCon S.R.L.</span>
             <h1>Contact și fondatori</h1>
-            <p>Sediu: municipiul Brăila, România • Suport tehnic uman 24/7</p>
+            <p>Sediu: zona Brăila / Baldovinești, România • Suport tehnic uman 24/7</p>
         </div>
 
         <section class="grid">
             <article class="card">
-                <div class="card-body">
-                    <h3>Neagu Robert-Valentin</h3>
-                    <p>Cofondator — S.C. NeCon S.R.L.</p>
+                <div class="card-body founder-card">
+                    <div class="avatar-placeholder" title="Placeholder poză">
+                        Poză
+                    </div>
+                    <div class="founder-info">
+                        <h3>Neagu Robert-Valentin</h3>
+                        <p>Cofondator — S.C. NeCon S.R.L.</p>
+                        <span class="founder-phone">📞 076xxxxxxx</span>
+                    </div>
                 </div>
             </article>
+
             <article class="card">
-                <div class="card-body">
-                    <h3>Conda Aura</h3>
-                    <p>Cofondatoare — S.C. NeCon S.R.L.</p>
+                <div class="card-body founder-card">
+                    <div class="avatar-placeholder" title="Placeholder poză">
+                        Poză
+                    </div>
+                    <div class="founder-info">
+                        <h3>Conda Aura</h3>
+                        <p>Cofondatoare — S.C. NeCon S.R.L.</p>
+                        <span class="founder-phone">📞 076xxxxxxx</span>
+                    </div>
                 </div>
             </article>
         </section>
@@ -47,13 +95,20 @@
         <section class="panel">
             <h2>Date de contact</h2>
             <p><strong>Companie:</strong> S.C. NeCon S.R.L.</p>
-            <p><strong>Localitate:</strong> Brăila, România</p>
+            <p><strong>Adresă orientativă:</strong> Str. Zagna nr. 26 (zona E87 / DN22B), 817201 Baldovinești, jud. Brăila</p>
+            <p><strong>Coordonate GPS:</strong> 45.31478365766152, 27.943469384130236</p>
             <p><strong>Email:</strong> contact@necon-systems.ro</p>
+            <p style="margin-top: 1rem;">
+                <a class="btn btn-outline" target="_blank" rel="noopener"
+                   href="https://www.google.com/maps/search/?api=1&query=45.31478365766152,27.943469384130236">
+                    Deschide în Google Maps
+                </a>
+            </p>
         </section>
     </main>
 
     <footer>
-        <p><strong>S.C. NeCon S.R.L.</strong> — Brăila, România</p>
+        <p><strong>S.C. NeCon S.R.L.</strong> — Brăila, România • Garanție 10 ani • Suport 24/7</p>
     </footer>
 </body>
 </html>
