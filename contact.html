@@ -61,7 +61,7 @@
 
         <section class="panel" id="contact-form-panel">
             <h2>Trimite un mesaj</h2>
-            <p>Mesajele se trimit pe email prin Web3Forms și se păstrează opțional și într-un jurnal local (<code>Mails.txt</code>) în browserul tău.</p>
+            <p>Completează formularul de mai jos și echipa NeCon Systems îți va răspunde cât mai curând posibil.</p>
 
             <form id="necon-contact-form" style="margin-top: 1rem; display: grid; gap: 0.9rem;">
                 <input type="hidden" name="access_key" value="90624d11-3430-4407-a5d9-36e55f44dba0">
@@ -105,19 +105,9 @@
 
                 <div style="display: flex; gap: 0.75rem; flex-wrap: wrap; align-items: center;">
                     <button type="submit" class="btn" style="border: none; cursor: pointer;">Trimite mesajul</button>
-                    <button type="button" id="download-mails-btn" class="btn btn-outline" style="cursor: pointer;">Descarcă Mails.txt</button>
-                    <button type="button" id="clear-mails-btn" class="btn btn-outline" style="cursor: pointer;">Șterge jurnalul local</button>
                     <span id="cf-status" style="color: var(--muted); font-size: 0.9rem;"></span>
                 </div>
             </form>
-
-            <div style="margin-top: 1.25rem;">
-                <h3 style="font-size: 1rem; margin-bottom: 0.5rem;">Previzualizare jurnal (<code>Mails.txt</code>)</h3>
-                <pre
-                    id="mails-preview"
-                    style="padding: 1rem; border-radius: 8px; border: 1px solid var(--border); background: var(--card); color: var(--text); white-space: pre-wrap; font-size: 0.85rem; max-height: 240px; overflow: auto;"
-                ></pre>
-            </div>
         </section>
 
         <section class="panel">
@@ -141,23 +131,8 @@
 
     <script>
     (() => {
-        const STORAGE_KEY = "necon_mails_log_v1";
         const form = document.getElementById("necon-contact-form");
-        const preview = document.getElementById("mails-preview");
         const status = document.getElementById("cf-status");
-        const downloadBtn = document.getElementById("download-mails-btn");
-        const clearBtn = document.getElementById("clear-mails-btn");
-
-        function loadLog() {
-            return localStorage.getItem(STORAGE_KEY) || "";
-        }
-
-        function saveLog(text) {
-            localStorage.setItem(STORAGE_KEY, text);
-            preview.textContent = text || "(Niciun mesaj salvat local încă)";
-        }
-
-        saveLog(loadLog());
 
         form.addEventListener("submit", async (e) => {
             e.preventDefault();
@@ -165,16 +140,6 @@
 
             const formData = new FormData(form);
             const payload = Object.fromEntries(formData.entries());
-
-            const stamp = new Date().toISOString().replace("T", " ").slice(0, 19);
-            const entry = [
-                "========================================",
-                `Data: ${stamp}`,
-                `Nume: ${String(payload.name || "").trim()}`,
-                `Email: ${String(payload.email || "").trim()}`,
-                `Mesaj: ${String(payload.message || "").trim()}`,
-                ""
-            ].join("\n");
 
             try {
                 const res = await fetch("https://api.web3forms.com/submit", {
@@ -184,35 +149,15 @@
                 });
                 const data = await res.json();
 
-                saveLog(loadLog() + entry);
-
                 if (data.success) {
                     form.reset();
-                    status.textContent = "Trimis pe email și salvat în Mails.txt (local).";
+                    status.textContent = "Mesajul a fost trimis cu succes!";
                 } else {
-                    status.textContent = "Salvat local, dar Web3Forms a respins cererea. Verifică access_key.";
+                    status.textContent = "Nu s-a putut trimite mesajul. Te rugăm să încerci din nou.";
                 }
             } catch {
-                saveLog(loadLog() + entry);
-                status.textContent = "Eroare de rețea la trimitere (salvat local în Mails.txt).";
+                status.textContent = "Eroare de rețea la trimitere. Verifică conexiunea.";
             }
-        });
-
-        downloadBtn.addEventListener("click", () => {
-            const content = loadLog() || "(Gol)\n";
-            const blob = new Blob([content], { type: "text/plain;charset=utf-8" });
-            const url = URL.createObjectURL(blob);
-            const a = document.createElement("a");
-            a.href = url;
-            a.download = "Mails.txt";
-            a.click();
-            URL.revokeObjectURL(url);
-        });
-
-        clearBtn.addEventListener("click", () => {
-            localStorage.removeItem(STORAGE_KEY);
-            saveLog("");
-            status.textContent = "Jurnalul local a fost golit.";
         });
     })();
     </script>
