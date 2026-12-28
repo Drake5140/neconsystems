@@ -1,10 +1,16 @@
 document.addEventListener("DOMContentLoaded", () => {
-    const STORAGE_KEY = "necon_bg_anim";
+    const ANIM_STORAGE_KEY = "necon_bg_anim";
+    const THEME_STORAGE_KEY = "necon_theme";
     const RATE_CACHE_KEY = "necon_fx_cache";
     const CACHE_TTL = 6 * 60 * 60 * 1000; // 6 ore
 
-    if (localStorage.getItem(STORAGE_KEY) === "off") {
+    // Aplică preferințele salvate
+    if (localStorage.getItem(ANIM_STORAGE_KEY) === "off") {
         document.body.classList.add("no-anim");
+    }
+
+    if (localStorage.getItem(THEME_STORAGE_KEY) === "light") {
+        document.body.classList.add("light-mode");
     }
 
     // --- 1. BUTON TOGGLE ANIMAȚIE (colț dreapta-jos) ---
@@ -18,7 +24,7 @@ document.addEventListener("DOMContentLoaded", () => {
 
     const label = document.createElement("span");
 
-    function updateLabel() {
+    function updateAnimLabel() {
         const isOff = document.body.classList.contains("no-anim");
         label.textContent = isOff ? "Animație: OPRITĂ" : "Animație: PORNITĂ";
         btn.setAttribute("aria-pressed", String(!isOff));
@@ -26,18 +32,49 @@ document.addEventListener("DOMContentLoaded", () => {
 
     btn.appendChild(dot);
     btn.appendChild(label);
-    updateLabel();
+    updateAnimLabel();
 
     btn.addEventListener("click", () => {
         document.body.classList.toggle("no-anim");
         const isOff = document.body.classList.contains("no-anim");
-        localStorage.setItem(STORAGE_KEY, isOff ? "off" : "on");
-        updateLabel();
+        localStorage.setItem(ANIM_STORAGE_KEY, isOff ? "off" : "on");
+        updateAnimLabel();
     });
 
     document.body.appendChild(btn);
 
-    // --- 2. INJECTARE WIDGET-URI ÎN HEADER (Stânga: Ceas RO, Dreapta: USD/EUR) ---
+    // --- 2. TOGGLE DARK / LIGHT MODE (în header, lângă meniu) ---
+    const nav = document.querySelector("header nav");
+    if (nav) {
+        const themeBtn = document.createElement("button");
+        themeBtn.type = "button";
+        themeBtn.className = "theme-switch";
+        themeBtn.setAttribute("aria-label", "Comută între modul întunecat și modul luminos");
+        themeBtn.setAttribute("title", "Schimbă tema (Dark / Light)");
+        themeBtn.innerHTML = `
+            <span class="theme-icon theme-sun" aria-hidden="true">☀️</span>
+            <span class="theme-icon theme-moon" aria-hidden="true">🌙</span>
+            <span class="theme-thumb" aria-hidden="true"></span>
+        `;
+
+        function updateThemeAria() {
+            const isLight = document.body.classList.contains("light-mode");
+            themeBtn.setAttribute("aria-pressed", String(isLight));
+        }
+
+        updateThemeAria();
+
+        themeBtn.addEventListener("click", () => {
+            document.body.classList.toggle("light-mode");
+            const isLight = document.body.classList.contains("light-mode");
+            localStorage.setItem(THEME_STORAGE_KEY, isLight ? "light" : "dark");
+            updateThemeAria();
+        });
+
+        nav.appendChild(themeBtn);
+    }
+
+    // --- 3. INJECTARE WIDGET-URI ÎN HEADER (Stânga: Ceas RO, Dreapta: USD/EUR) ---
     const header = document.querySelector("header");
     if (!header) return;
 
@@ -130,7 +167,6 @@ document.addEventListener("DOMContentLoaded", () => {
             renderRates(usd, eur);
             localStorage.setItem(RATE_CACHE_KEY, JSON.stringify({ usd, eur, ts: Date.now() }));
         } catch (err) {
-            // Fallback discret dacă API-ul nu răspunde
             renderRates(4.7500, 4.9770);
         }
     }
